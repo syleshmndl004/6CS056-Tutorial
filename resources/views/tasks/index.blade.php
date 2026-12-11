@@ -18,6 +18,9 @@
 
     <div class="card">
 
+        <label class="form-label" for="task-search">Search tasks</label>
+        <input id="task-search" class="form-control task-search" type="search" placeholder="Search tasks..." autocomplete="off">
+
         <div class="table-wrapper">
 
             <table>
@@ -60,15 +63,8 @@
                                 @can('manage-task', $task)
                                     <a href="{{ route('tasks.edit', $task) }}" class="btn btn-secondary">Edit</a>
 
-                                    <form action="{{ route('tasks.destroy', $task) }}" method="POST"
-                                        onsubmit="return confirm('Delete this task?')">
-
-                                        @csrf
-                                        @method('DELETE')
-
-                                        <button class="btn btn-danger">Delete</button>
-
-                                    </form>
+                                    <button type="button" class="btn btn-danger" data-id="{{ $task->id }}"
+                                        onclick="openDeleteModal(this)">Delete</button>
                                 @endcan
 
                             </div>
@@ -94,6 +90,18 @@
 
         </div>
 
+        <div id="task-pagination" class="pagination" data-current-page="{{ $tasks->currentPage() }}" data-last-page="{{ $tasks->lastPage() }}">
+            <button type="button" class="btn btn-secondary" data-page="{{ max(1, $tasks->currentPage() - 1) }}" @disabled($tasks->onFirstPage())>Previous</button>
+            <span id="pagination-summary">Page {{ $tasks->currentPage() }} of {{ $tasks->lastPage() }}</span>
+            <button type="button" class="btn btn-secondary" data-page="{{ min($tasks->lastPage(), $tasks->currentPage() + 1) }}" @disabled(!$tasks->hasMorePages())>Next</button>
+        </div>
+
     </div>
+
+    <x-modal id="task-modal" />
+
+    @push('scripts')
+        <script src="{{ asset('js/tasks.js') }}"></script>
+    @endpush
 
 </x-layouts.app>
