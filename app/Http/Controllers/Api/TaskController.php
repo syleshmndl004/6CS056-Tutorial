@@ -7,61 +7,54 @@ use App\Http\Requests\StoreTaskRequest;
 use App\Http\Requests\UpdateTaskRequest;
 use App\Http\Resources\TaskResource;
 use App\Models\Task;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Gate;
 
 class TaskController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(Request $request): AnonymousResourceCollection
     {
-        $tasks = Task::latest()->get();
+        $tasks = Gate::allows('access-admin')
+            ? Task::latest()->get()
+            : $request->user()->tasks()->latest()->get();
+
         return TaskResource::collection($tasks);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(StoreTaskRequest $request)
+    public function store(StoreTaskRequest $request): JsonResponse
     {
-        $validated = $request->validated();
-
-        $createdTask = Task::create($validated);
+        $createdTask = $request->user()->tasks()->create($request->validated());
 
         return (new TaskResource($createdTask))
             ->response()
-            ->setStatusCode(201);
+            ->setStatusCode(Response::HTTP_CREATED);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Task $task)
+    public function show(Task $task): TaskResource
     {
+        Gate::authorize('manage-task', $task);
+
         return new TaskResource($task);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdateTaskRequest $request, Task $task)
+    public function update(UpdateTaskRequest $request, Task $task): TaskResource
     {
-        $task->update(
-            $request->validated()
-        );
+        Gate::authorize('manage-task', $task);
 
-        return new TaskResource(
-            $task->fresh()
-        );
+        $task->update($request->validated());
+
+        return new TaskResource($task->refresh());
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Task $task)
+    public function destroy(Task $task): Response
     {
+        Gate::authorize('manage-task', $task);
+
         $task->delete();
-        return response()->json(null, 204);
+
+        return response()->noContent();
     }
 }

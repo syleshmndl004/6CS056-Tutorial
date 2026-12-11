@@ -3,10 +3,11 @@
     <x-page-header
         title="All Tasks"
         description="Manage and track your tasks">
-        <a href="{{ route('tasks.create') }}"
-            class="btn btn-primary">
-            + Create Task
-        </a>
+        @auth
+            <a href="{{ route('tasks.create') }}" class="btn btn-primary">
+                + Create Task
+            </a>
+        @endauth
     </x-page-header>
 
     @if(session('success'))
@@ -52,28 +53,23 @@
                         <td>
                             <div class="actions">
 
-                                <a href="{{ route('tasks.show', $task) }}"
-                                    class="btn btn-outline">
+                                <a href="{{ route('tasks.show', $task) }}" class="btn btn-outline">
                                     View
                                 </a>
 
-                                <a href="{{ route('tasks.edit', $task) }}"
-                                    class="btn btn-secondary">
-                                    Edit
-                                </a>
+                                @can('manage-task', $task)
+                                    <a href="{{ route('tasks.edit', $task) }}" class="btn btn-secondary">Edit</a>
 
-                                <form action="{{ route('tasks.destroy', $task) }}"
-                                    method="POST"
-                                    onsubmit="return confirm('Delete this task?')">
+                                    <form action="{{ route('tasks.destroy', $task) }}" method="POST"
+                                        onsubmit="return confirm('Delete this task?')">
 
-                                    @csrf
-                                    @method('DELETE')
+                                        @csrf
+                                        @method('DELETE')
 
-                                    <button class="btn btn-danger">
-                                        Delete
-                                    </button>
+                                        <button class="btn btn-danger">Delete</button>
 
-                                </form>
+                                    </form>
+                                @endcan
 
                             </div>
                         </td>
