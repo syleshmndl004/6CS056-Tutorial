@@ -4,7 +4,7 @@
         title="Edit Task"
         description="Update the details of your task" />
 
-    <div class="card">
+    <div class="max-w-3xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
 
         <form action="{{ route('tasks.update', $task) }}"
             method="POST">
@@ -17,24 +17,24 @@
                 name="title"
                 :value="$task->title" />
 
-            <div class="form-group">
+            <div class="mb-5">
 
-                <label class="form-label">Description</label>
+                <label for="description" class="mb-2 block text-sm font-medium text-slate-700">Description</label>
 
                 <textarea name="description"
-                    class="form-control">{{ old('description', $task->description) }}</textarea>
+                    id="description" rows="4" class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20">{{ old('description', $task->description) }}</textarea>
 
                 @error('description')
-                <div class="error">{{ $message }}</div>
+                <div class="mt-1.5 text-sm text-red-600">{{ $message }}</div>
                 @enderror
 
             </div>
 
-            <div class="form-group">
+            <div class="mb-5">
 
-                <label class="form-label">Status</label>
+                <label for="status" class="mb-2 block text-sm font-medium text-slate-700">Status</label>
 
-                <select name="status" class="form-control">
+                <select id="status" name="status" class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
 
                     @foreach([
                     'pending' => 'Pending',
@@ -52,7 +52,7 @@
                 </select>
 
                 @error('status')
-                <div class="error">{{ $message }}</div>
+                <div class="mt-1.5 text-sm text-red-600">{{ $message }}</div>
                 @enderror
 
             </div>
@@ -68,7 +68,7 @@
             </x-button>
 
             <a href="{{ route('tasks.index') }}"
-                class="btn btn-secondary">
+                class="inline-flex items-center rounded-lg bg-slate-100 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-200">
                 Cancel
             </a>
 
