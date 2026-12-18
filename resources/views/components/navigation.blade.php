@@ -14,7 +14,10 @@
                 Create Task
             </a>
 
-            <div class="mt-6 border-t border-slate-700 pt-5 text-sm text-slate-300">{{ auth()->user()->name }}</div>
+            <div class="mt-6 border-t border-slate-700 pt-5">
+                <div class="text-sm text-slate-400">Logged in as</div>
+                <div class="mt-3 text-lg font-semibold text-white">{{ auth()->user()->name }}</div>
+            </div>
 
             <form action="{{ route('logout') }}" method="POST">
                 @csrf

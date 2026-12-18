@@ -144,18 +144,18 @@ function renderTasks(result) {
                 completed: "bg-green-100 text-green-800",
             }[task.status] ?? "bg-slate-100 text-slate-700";
 
-            card.className = "flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md";
+            card.className = "flex h-full flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md";
             card.innerHTML = `
-                <div class="flex items-start justify-between gap-4">
-                    <h2 class="line-clamp-2 text-lg font-semibold text-slate-900">${escapeHtml(task.title)}</h2>
-                    <span class="shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${statusClasses}">${escapeHtml(statusLabel)}</span>
+                <h2 class="line-clamp-2 text-lg font-semibold text-slate-900">${escapeHtml(task.title)}</h2>
+                <p class="mt-3 line-clamp-2 text-base leading-6 text-slate-600">${escapeHtml(task.description || "No description provided.")}</p>
+                <div class="mt-5 flex items-center justify-between gap-3">
+                    <span class="shrink-0 rounded-full px-2.5 py-1 text-sm font-medium ${statusClasses}">${escapeHtml(statusLabel)}</span>
+                    <span class="text-right text-sm text-slate-500">Due: <strong class="font-semibold text-slate-700">${escapeHtml(dueDate)}</strong></span>
                 </div>
-                <p class="mt-3 line-clamp-3 min-h-18 text-sm leading-6 text-slate-600">${escapeHtml(task.description || "No description provided.")}</p>
-                <div class="mt-4 border-t border-slate-100 pt-4 text-sm"><span class="font-medium text-slate-500">Due date</span><span class="ml-2 text-slate-700">${escapeHtml(dueDate)}</span></div>
-                <div class="mt-auto flex flex-wrap gap-2 pt-5">
+                <div class="mt-4 flex flex-wrap gap-2 border-t border-slate-100 pt-4">
                     <a href="/tasks/${task.id}" class="inline-flex items-center justify-center rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">View</a>
-                    <a href="/tasks/${task.id}/edit" class="inline-flex items-center justify-center rounded-lg bg-slate-100 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200">Edit</a>
-                    <button type="button" class="inline-flex items-center justify-center rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-100" data-id="${task.id}" onclick="openDeleteModal(this)">Delete</button>
+                    <a href="/tasks/${task.id}/edit" class="inline-flex items-center justify-center rounded-lg bg-brand-500 px-3 py-2 text-sm font-medium text-white hover:bg-brand-600">Edit</a>
+                    <button type="button" class="ml-auto inline-flex items-center justify-center rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-100" data-id="${task.id}" onclick="openDeleteModal(this)">Delete</button>
                 </div>`;
             taskGrid.appendChild(card);
         });
